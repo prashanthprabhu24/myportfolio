@@ -23,6 +23,12 @@
       max-width:760px !important;
       font-weight:400 !important;
     }
+    .research-grid{
+      grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+    @media(max-width:800px){
+      .research-grid{grid-template-columns:1fr}
+    }
   </style>
 </head>
 <body>
@@ -39,14 +45,10 @@
     </section>
 
     <section class="section">
-      <div class="grid">
+      <div class="grid research-grid">
         <a class="card" href="papers/">
           <div class="tag">Writings</div>
           <h3>What I've written →</h3>
-        </a>
-        <a class="card accent-lime" href="experiments/">
-          <div class="tag">Experiments</div>
-          <h3>What I've tested →</h3>
         </a>
         <a class="card accent-violet" href="ideas/">
           <div class="tag">Ideas</div>
