@@ -276,8 +276,12 @@
   </strong>
 
   <span class="small">
-    AI / ML / Research · 2026
+    AI / ML / Research · <span id="current-year"></span>
   </span>
+
+  <script>
+    document.getElementById("current-year").textContent = new Date().getFullYear();
+  </script>
 
 </footer>
 
