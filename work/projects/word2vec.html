@@ -168,11 +168,69 @@ draw();
 </script></div><div class="subsection"><h3>Human similarity benchmarks</h3><p>Cosine similarity predictions were compared with human ratings using Spearman rank correlation (ρ). Coverage shows how many word pairs from each benchmark were present in the model vocabulary.</p><div class="table-wrap"><table><thead><tr><th>Vocabulary</th><th>WordSim-353 · ρ</th><th>Coverage</th><th>SimLex-999 · ρ</th><th>Coverage</th></tr></thead><tbody><tr><td>48,310</td><td>0.6077</td><td>350 / 353</td><td>0.2370</td><td>984 / 999</td></tr><tr><td>119,328</td><td>0.6939</td><td>353 / 353</td><td>0.3164</td><td>995 / 999</td></tr><tr><td>520,186</td><td>0.7027</td><td>353 / 353</td><td>0.3324</td><td>999 / 999</td></tr><tr><td>685,391</td><td>0.6922</td><td>353 / 353</td><td>0.3492</td><td>999 / 999</td></tr></tbody></table></div><p class="caption">WordSim-353 measures word similarity/relatedness; SimLex-999 focuses more narrowly on genuine semantic similarity.</p></div>
 </section>
 <section class="section" id="polysemy">
-<div class="section-label">Part A / English Word2Vec / Semantic analysis</div><h2>One word. Multiple meanings.</h2>
-<p class="lead">Nearest-neighbour analysis of ambiguous words across the four English vocabulary checkpoints.</p>
-<p class="lead">A single vector must represent every occurrence of a word. Comparing nearest neighbours across vocabulary checkpoints shows how the dominant associations shift as the corpus and vocabulary grow.</p><div class="poly-grid"><article class="poly-card"><h3>bank</h3><div class="poly-scales"><div class="poly-scale"><b>48,310 words</b><p>banks (0.91), banking (0.83), banknotes (0.82), financial (0.79), lending (0.78)</p></div><div class="poly-scale"><b>119,328 words</b><p>banks (0.69), banking (0.63), bundesbank (0.60), bceao (0.59), nederlandsche (0.58)</p></div><div class="poly-scale"><b>520,186 words</b><p>banks (0.68), grindlays (0.59), stanbic (0.57), hsbc (0.57), banking (0.55)</p></div><div class="poly-scale"><b>685,391 words</b><p>banks (0.68), banking (0.65), citibank (0.62), depositors (0.60), oaknorth (0.60)</p></div></div></article><article class="poly-card"><h3>apple</h3><div class="poly-scales"><div class="poly-scale"><b>48,310 words</b><p>macintosh (0.86), pc (0.85), intel (0.84), microsoft (0.84), atari (0.84)</p></div><div class="poly-scale"><b>119,328 words</b><p>macintosh (0.71), iie (0.67), iphone (0.65), iigs (0.65), blackberry (0.65)</p></div><div class="poly-scale"><b>520,186 words</b><p>macintosh (0.65), ipad (0.60), blackberry (0.60), appleworks (0.60), visionos (0.60)</p></div><div class="poly-scale"><b>685,391 words</b><p>blackberry (0.66), iphone (0.64), ibook (0.64), airpods (0.64), macpaint (0.64)</p></div></div></article><article class="poly-card"><h3>crane</h3><div class="poly-scales"><div class="poly-scale"><b>48,310 words</b><p>slick (0.89), buster (0.89), fallon (0.87), barb (0.87), wendt (0.86)</p></div><div class="poly-scale"><b>119,328 words</b><p>ichabod (0.58), fireman (0.58), lawnmower (0.56), trotting (0.55), frasier (0.55)</p></div><div class="poly-scale"><b>520,186 words</b><p>cranes (0.62), cleavant (0.46), derricks (0.46), rymes (0.45), gantry (0.45)</p></div><div class="poly-scale"><b>685,391 words</b><p>cranes (0.67), zpmc (0.57), leucogeranus (0.53), derricks (0.53), hopper (0.53)</p></div></div></article><article class="poly-card"><h3>bat</h3><div class="poly-scales"><div class="poly-scale"><b>48,310 words</b><p>walks (0.81), batter (0.81), glove (0.80), balls (0.80), throws (0.80)</p></div><div class="poly-scale"><b>119,328 words</b><p>bats (0.66), batting (0.58), bunt (0.56), pitcher (0.56), batter (0.56)</p></div><div class="poly-scale"><b>520,186 words</b><p>bats (0.66), eumops (0.60), artibeus (0.59), phyllostomus (0.58), hipposideridae (0.58)</p></div><div class="poly-scale"><b>685,391 words</b><p>bats (0.67), uroderma (0.66), franqueti (0.64), scotorepens (0.64), capaccinii (0.63)</p></div></div></article></div>
-
-<div class="callout"><strong>Static embedding limitation</strong><p>Each word is represented by one vector, regardless of how many meanings it has. The nearest-neighbour results show which contexts dominate its learned representation.</p></div>
+<div class="section-label">Part A / English Word2Vec / Semantic analysis</div>
+<h2>One word. Multiple meanings.</h2>
+<p class="lead">Explore how the nearest neighbours of an ambiguous word change across four vocabulary checkpoints. Select a word to inspect its results in detail.</p>
+<p class="lead">A static Word2Vec model assigns one vector to each word, even when that word has multiple meanings. Its nearest neighbours reveal the associations captured by that single representation.</p>
+<div class="poly-explorer">
+<div class="poly-word-select" id="poly-word-select" aria-label="Choose a word">
+<button type="button" class="active" data-word="bank">bank</button>
+<button type="button" data-word="apple">apple</button>
+<button type="button" data-word="crane">crane</button>
+<button type="button" data-word="bat">bat</button>
+</div>
+<div class="poly-detail">
+<div class="poly-detail-head"><div><span class="poly-kicker">NEAREST NEIGHBOURS</span><h3 id="poly-current-word">bank</h3></div><span class="poly-total">4 vocabulary checkpoints</span></div>
+<div class="poly-checkpoints" id="poly-checkpoints"></div>
+</div>
+</div>
+<style>
+.poly-word-select{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0 16px}
+.poly-word-select button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:11px 20px;font:inherit;font-size:14px;font-weight:750;cursor:pointer}
+.poly-word-select button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.poly-detail{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px}
+.poly-detail-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.poly-kicker{font-size:10px;font-weight:900;letter-spacing:.13em;color:#737b86}
+.poly-detail-head h3{font-size:30px;margin:5px 0 0}
+.poly-total{font-size:11px;font-weight:800;color:#707783;text-transform:uppercase;letter-spacing:.08em}
+.poly-checkpoints{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.poly-checkpoint{border:1px solid #e8e8e5;background:#fafaf8;border-radius:16px;padding:18px;min-width:0}
+.poly-checkpoint h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#626a75;margin:0 0 17px}
+.poly-neighbour{display:grid;grid-template-columns:25px minmax(0,1fr) 44px;gap:9px;align-items:center;margin:12px 0}
+.poly-rank{font-size:11px;color:#858b94;font-weight:850}
+.poly-term{font-size:14px;font-weight:700;overflow-wrap:anywhere}
+.poly-score{font-size:12px;font-weight:750;text-align:right;font-variant-numeric:tabular-nums}
+.poly-meter{grid-column:2/4;height:5px;background:#e9eaec;border-radius:8px;overflow:hidden;margin-top:-5px}
+.poly-meter i{display:block;height:100%;background:var(--blue);border-radius:8px}
+@media(max-width:700px){.poly-checkpoints{grid-template-columns:1fr}.poly-detail{padding:17px}.poly-total{font-size:9px}}
+</style>
+<script>
+(function(){
+const results={
+bank:[
+["banks .91|banking .83|banknotes .82|financial .79|lending .78","banks .69|banking .63|bundesbank .60|bceao .59|nederlandsche .58","banks .68|grindlays .59|stanbic .57|hsbc .57|banking .55","banks .68|banking .65|citibank .62|depositors .60|oaknorth .60"]],
+apple:[
+["macintosh .86|pc .85|intel .84|microsoft .84|atari .84","macintosh .71|iie .67|iphone .65|iigs .65|blackberry .65","macintosh .65|ipad .60|blackberry .60|appleworks .60|visionos .60","blackberry .66|iphone .64|ibook .64|airpods .64|macpaint .64"]],
+crane:[
+["slick .89|buster .89|fallon .87|barb .87|wendt .86","ichabod .58|fireman .58|lawnmower .56|trotting .55|frasier .55","cranes .62|cleavant .46|derricks .46|rymes .45|gantry .45","cranes .67|zpmc .57|leucogeranus .53|derricks .53|hopper .53"]],
+bat:[
+["walks .81|batter .81|glove .80|balls .80|throws .80","bats .66|batting .58|bunt .56|pitcher .56|batter .56","bats .66|eumops .60|artibeus .59|phyllostomus .58|hipposideridae .58","bats .67|uroderma .66|franqueti .64|scotorepens .64|capaccinii .63"]]
+};
+const sizes=["48,310 words","119,328 words","520,186 words","685,391 words"];
+const root=document.currentScript.parentElement,buttons=root.querySelectorAll("[data-word]"),title=root.querySelector("#poly-current-word"),grid=root.querySelector("#poly-checkpoints");
+function render(word){
+title.textContent=word;
+grid.innerHTML=results[word][0].map((group,index)=>{
+const rows=group.split("|").map(item=>{const bits=item.split(" "),score=Number(bits.pop());return {term:bits.join(" "),score}});
+return '<article class="poly-checkpoint"><h4>'+sizes[index]+'</h4>'+rows.map((item,i)=>'<div class="poly-neighbour"><span class="poly-rank">#'+(i+1)+'</span><span class="poly-term">'+item.term+'</span><span class="poly-score">'+item.score.toFixed(2)+'</span><div class="poly-meter"><i style="width:'+(item.score*100)+'%"></i></div></div>').join("")+'</article>';
+}).join("");
+buttons.forEach(button=>button.classList.toggle("active",button.dataset.word===word));
+}
+buttons.forEach(button=>button.addEventListener("click",()=>render(button.dataset.word)));
+render("bank");
+})();
+</script>
+<div class="callout"><strong>Static embedding limitation</strong><p>Each word is represented by one vector, regardless of how many meanings it has. The nearest-neighbour results show which associations dominate its learned representation.</p></div>
 </section>
 <section class="section" id="multilingual">
 <div class="section-label">Part B / Multilingual Word2Vec</div><h2>After English: two more languages.</h2>
