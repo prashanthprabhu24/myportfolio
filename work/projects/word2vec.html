@@ -63,8 +63,7 @@
 <p>Explore two behaviours of the trained word vectors: words that appear close to a query, and the model's suggested completion for a word relationship. Switch between examples and vocabulary sizes to see how the top five results change.</p>
 <div class="cap-switch"><button class="active" data-mode="words">Similar words</button><button data-mode="analogies">Analogy completion</button></div>
 <div class="cap-queries" id="cap-queries"></div>
-<div class="cap-sizes"><button class="active" data-size="0">48,310 words</button><button data-size="1" data-size="1">119,328 words</button><button data-size="2">520,186 words</button><button data-size="3">685,391 words</button></div>
-<div class="cap-display"><div class="cap-heading"><div><span id="cap-kind">NEAREST WORDS</span><h4 id="cap-query">king</h4></div><span id="cap-size-label">48,310 vocabulary</span></div><div class="cap-bars" id="cap-bars"></div><p class="cap-foot">Scores are the values shown in the experiment sheet. Each result is ranked from 1 to 5.</p></div>
+<div class="cap-display"><div class="cap-heading"><div><span id="cap-kind">NEAREST WORDS</span><h4 id="cap-query">king</h4></div><span>All four vocabulary sizes</span></div><div class="cap-all-sizes" id="cap-all-sizes"></div><p class="cap-foot">Scores are the values shown in the experiment sheet. Each result is ranked from 1 to 5.</p></div>
 <style>
 .cap-switch,.cap-queries,.cap-sizes{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
 .cap-switch button,.cap-queries button,.cap-sizes button{border:1px solid rgba(16,17,22,.18);background:#fff;border-radius:999px;padding:9px 13px;color:#30343d;font:800 12px inherit;cursor:pointer}
@@ -73,7 +72,7 @@
 .cap-heading{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:20px}
 .cap-heading span{font-size:10px;font-weight:900;letter-spacing:.13em;color:#68707a;text-transform:uppercase}
 .cap-heading h4{font-size:27px;letter-spacing:-.04em;margin:4px 0 0}
-.cap-bars{display:grid;gap:10px}
+.cap-all-sizes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.cap-size-panel{padding:16px;border:1px solid var(--line);border-radius:15px;background:#fafaf8;min-width:0}.cap-size-panel h5{margin:0 0 14px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#626a76}.cap-bars{display:grid;gap:10px}
 .cap-bar{display:grid;grid-template-columns:34px minmax(90px,150px) 1fr 48px;gap:12px;align-items:center}
 .cap-rank{font-size:11px;color:#727985;font-weight:850}
 .cap-word{font-weight:850;font-size:14px;overflow-wrap:anywhere}
@@ -81,13 +80,13 @@
 .cap-fill{height:100%;background:var(--blue);border-radius:20px;min-width:2px}
 .cap-score{text-align:right;font-size:12px;color:#59606c;font-variant-numeric:tabular-nums}
 .cap-foot{font-size:12px;color:#68707a;margin:20px 0 0}
-@media(max-width:600px){.cap-display{padding:16px}.cap-bar{grid-template-columns:24px minmax(80px,110px) 1fr 42px;gap:7px}.cap-heading{align-items:flex-start;flex-direction:column}}
+@media(max-width:700px){.cap-all-sizes{grid-template-columns:1fr}}@media(max-width:600px){.cap-display{padding:16px}.cap-bar{grid-template-columns:24px minmax(80px,110px) 1fr 42px;gap:7px}.cap-heading{align-items:flex-start;flex-direction:column}}
 </style>
 <script>
 (function(){
 const data={"words":{"king":[["kings .82|throne .81|anju .81|threlled .81|crowned .81","kings .65|throne .63|queen .62|reigned .60|uncrowned .59","throne .60|queen .59|reigned .57|prince .56|regent .55","queen .68|monarch .65|throne .64|prince .63|kings .62"]],"music":[["musicians .92|jazz .90|musical .86|performers .86|singers .85","jazz .73|musical .71|klezmer .70|musicians .69|musics .68","musical .63|jazz .61|musicians .59|dance .59|genres .58","musical .73|songs .67|composers .66|orchestral .65|musicians .65"]],"ephemeral":[["inaccurately .93|negating .92|coincidental .92|formality .92|nonsensical .92","permanence .56|innumerable .55|glories .54|engendered .53|luxuriant .52","ephemerality .49|macrophyte .46|abstractions .45|lentic .44|torrents .44","ephemerality .50|billabongs .49|torrents .47|intermittent .47|rills .47"]],"pragmatic":[["justifying .92|pluralism .91|privileged .91|eugenic .90|opposes .90","statesmanship .68|absolutism .67|principled .66|absolutist .66|pragmatism .66","pragmatism .66|pragmatists .63|institutionalism .61|behavioralism .60|realpolitik .59","pragmatist .69|pragmatically .69|pragmatism .68|realpolitik .67|principled .66"]],"melancholy":[["lovely .93|seduction .93|delight .93|muse .92|clich .92","melancholic .78|deception .74|choleric .71|bombast .71|cheerful .71","melancholic .70|achingly .63|dreamy .62|reveries .62|haunting .62","melancholic .80|wistfulness .75|dreamy .72|yearning .71|wistful .71"]],"mitigate":[["mitigation .95|adversely .95|mitigating .94|insured .93|exacerbating .93","mitigation .76|mitigated .74|mitigating .73|minimize .72|risks .71","minimize .71|mitigation .67|reduce .66|minimise .66|mitigated .65","reduce .78|mitigation .77|minimize .74|mitigating .73|lessen .73"]],"irony":[["ironic .97|sensibility .96|cynical .96|caricatures .96|tropes .96","sarcasm .76|ironic .74|vulgarity .74|sentimentality .73|repartee .73","ironic .67|banality .65|pathos .64|sentimentality .63|absurdity .63","ironic .82|sarcasm .79|absurdity .75|sentimentality .75|pathos .75"]]},"analogies":{"man : king :: woman : ?":[["eleanor .77|heir .77|throne .77|regent .76|princess .75","queen .58|consort .52|regnant .51|throne .48|princess .48","queen .55|coronation .47|throne .46|regnant .43|princess .43","queen .65|regnant .57|princess .55|throne .53|monarch .52"]],"go : went :: teach : ?":[["teaching .69|mather .68|apprenticeship .67|attending .67|educate .67","taught .61|teaching .51|teachers .51|lectured .50|schooled .50","taught .52|teaching .48|lecturing .45|studying .42|enrolled .42","taught .71|teaching .65|enrolled .58|tutored .55|lecturing .55"]],"write : wrote :: swim : ?":[["drown .75|marsh .74|beagle .73|wildfire .73|juvenile .73","wading .53|swimming .53|swam .52|stingrays .50|basking .48","swimming .45|swam .44|sealab .42|swims .38|placid .37","swimming .55|swims .54|swam .51|paddling .46|gambril .44"]],"mouse : mice :: goose : ?":[["shark .84|chives .83|moth .83|roasted .83|stew .83","branta .61|geese .60|greylag .59|tern .59|spectacled .59","geese .45|bernicla .44|serrirostris .43|hutchinsii .42|coromandelianus .41","geese .60|greylag .51|goslings .51|herons .49|graylag .48"]],"Japan : yen :: India : ?":[["rupee .68|aga .62|indebted .62|trader .61|banca .61","rupee .63|rupees .60|andhra .59|karnataka .58|uttar .57","zutshi .49|kasturi .49|satyam .49|nandakumar .49|mahbub .48","rupees .58|lakhs .55|paise .54|mohur .54|crores .53"]],"doctor : hospital :: judge : ?":[["attorney .69|sheriff .68|disbarred .65|prosecutor .64|prison .64","court .50|sentencing .48|verdict .48|remanded .47|appeals .47","correctional .48|attorney .43|appellate .43|corecivic .42|court .42","court .59|appellate .53|judgeship .52|appeals .51|remanded .51"]],"eye : see :: ear : ?":[["manner .67|makes .66|otherwise .66|confused .66|note .66","countersubject .38|say .37|ringing .36|hearer .36|hear .36","understand .36|bother .33|hear .32|things .32|disambiguates .32","so .47|hear .47|relate .43|rephrase .43|unstopped .42"]]}};
-let mode="words",query="king",size=0;
-const root=document.currentScript.parentElement, qbox=root.querySelector("#cap-queries"), bars=root.querySelector("#cap-bars");
+let mode="words",query="king";
+const root=document.currentScript.parentElement, qbox=root.querySelector("#cap-queries"), panels=root.querySelector("#cap-all-sizes");
 const sizes=["48,310","119,328","520,186","685,391"];
 function draw(){
 const source=mode==="words"?data.words:data.analogies;
@@ -95,14 +94,14 @@ if(!source[query])query=Object.keys(source)[0];
 qbox.innerHTML=Object.keys(source).map(k=>'<button data-q="'+k.replace(/"/g,'&quot;')+'" class="'+(k===query?'active':'')+'">'+k+'</button>').join("");
 root.querySelector("#cap-kind").textContent=mode==="words"?"NEAREST WORDS":"ANALOGY COMPLETION";
 root.querySelector("#cap-query").textContent=query;
-root.querySelector("#cap-size-label").textContent=sizes[size]+" vocabulary";
-const rows=source[query][size].split("|").map(x=>{const m=x.match(/^(.*) ([0-9.]+)$/);return {word:m[1],score:Number(m[2])}});
+panels.innerHTML=sizes.map((label,size)=>{
+const rows=source[query][0][size].split("|").map(x=>{const m=x.match(/^(.*) ([0-9.]+)$/);return {word:m[1],score:Number(m[2])}});
 const min=Math.min(...rows.map(x=>x.score)),max=Math.max(...rows.map(x=>x.score));
-bars.innerHTML=rows.map((x,i)=>'<div class="cap-bar"><span class="cap-rank">#'+(i+1)+'</span><span class="cap-word">'+x.word+'</span><div class="cap-track"><div class="cap-fill" style="width:'+((max===min?100:(x.score-min)/(max-min)*100))+'%"></div></div><span class="cap-score">'+x.score.toFixed(2)+'</span></div>').join("");
+return '<div class="cap-size-panel"><h5>'+label+' words</h5><div class="cap-bars">'+rows.map((x,i)=>'<div class="cap-bar"><span class="cap-rank">#'+(i+1)+'</span><span class="cap-word">'+x.word+'</span><div class="cap-track"><div class="cap-fill" style="width:'+((max===min?100:(x.score-min)/(max-min)*100))+'%"></div></div><span class="cap-score">'+x.score.toFixed(2)+'</span></div>').join("")+'</div></div>';
+}).join("");
 qbox.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{query=b.dataset.q;draw()}));
 }
 root.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;query=Object.keys(mode==="words"?data.words:data.analogies)[0];root.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("active",x===b));draw()}));
-root.querySelectorAll("[data-size]").forEach(b=>b.addEventListener("click",()=>{size=Number(b.dataset.size);root.querySelectorAll("[data-size]").forEach(x=>x.classList.toggle("active",x===b));draw()}));
 draw();
 })();
 </script></div><div class="subsection"><h3>Semantic structure</h3><p>t-SNE projections across four vocabulary checkpoints. Twelve groups: countries, capitals, royal titles, verb forms, animals, fruits, occupations, emotions, transportation, musical instruments, weather and family relations.</p>
