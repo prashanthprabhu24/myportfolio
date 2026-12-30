@@ -238,10 +238,63 @@ render("bank");
 <div class="lang-grid">
 <div class="lang"><div class="tag">Tamil Wikipedia</div><h3>தமிழ்</h3><div class="big">775 MB</div><p>Extracted article text · XML tags removed</p><p>Compressed dump: 277 MB (.bz2)</p><p>Uncompressed XML: 1.97 GB</p><p><strong>Source:</strong> <a href="https://dumps.wikimedia.org/tawiki/latest/tawiki-latest-pages-articles-multistream.xml.bz2" target="_blank" rel="noopener">Download Tamil Wikipedia dump ↗</a></p></div>
 <div class="lang"><div class="tag">Kannada Wikipedia</div><h3>ಕನ್ನಡ</h3><div class="big">416 MB</div><p>Extracted article text · XML tags removed</p><p>Compressed dump: 115 MB (.bz2)</p><p>Uncompressed XML: 763 MB</p><p><strong>Source:</strong> <a href="https://dumps.wikimedia.org/knwiki/latest/knwiki-latest-pages-articles-multistream.xml.bz2" target="_blank" rel="noopener">Download Kannada Wikipedia dump ↗</a></p></div>
-</div><div class="sample"><b>Kannada · ರಾಜ</b><div class="neighbor-list"><div class="neighbor"><span>ರಾಜಕುಮಾರ</span><strong>0.6885</strong></div><div class="neighbor"><span>ರಾಜನಾದ</span><strong>0.6807</strong></div><div class="neighbor"><span>ದೊರೆ</span><strong>0.6617</strong></div><div class="neighbor"><span>ರಾಜನಾಗಿ</span><strong>0.6556</strong></div><div class="neighbor"><span>ರಾಜನ</span><strong>0.6461</strong></div></div></div><div class="sample"><b>Tamil · தண்ணீர்</b><div class="neighbor-list"><div class="neighbor"><span>தண்ணீரைக்</span><strong>0.7752</strong></div><div class="neighbor"><span>தண்ணீரைத்</span><strong>0.7525</strong></div><div class="neighbor"><span>நீர்</span><strong>0.7477</strong></div><div class="neighbor"><span>தண்ணீரைப்</span><strong>0.7383</strong></div><div class="neighbor"><span>நீரை</span><strong>0.7268</strong></div></div></div><div class="sample"><b>Kannada · ನೀರು</b><div class="neighbor-list"><div class="neighbor"><span>ನೀರನ್ನು</span><strong>0.7612</strong></div><div class="neighbor"><span>ನೀರಿನ</span><strong>0.6925</strong></div><div class="neighbor"><span>ಕುಡಿಯುವ</span><strong>0.6516</strong></div><div class="neighbor"><span>ನೀರಿಗೆ</span><strong>0.6476</strong></div><div class="neighbor"><span>ನೀರಿನಿಂದ</span><strong>0.6110</strong></div></div></div></div></div>
-
-<div class="subsection"><h3>Analogy samples</h3><p class="caption">Each prompt asks the model to complete a word relationship. The displayed answer is its highest-ranked result.</p><div class="samples"><div class="sample"><b>Tamil · Geography</b><p>பிரான்ஸ் : பாரிஸ் :: இந்தியா : ?</p><div class="neighbor"><span>Top result: இன்டர்நேஷனல்</span><strong>0.5249</strong></div></div><div class="sample"><b>Kannada · Geography</b><p>ಫ್ರಾನ್ಸ್ : ಪ್ಯಾರಿಸ್ :: ಭಾರತ : ?</p><div class="neighbor"><span>Top result: ದೆಹಲಿಯಲ್ಲಿ</span><strong>0.4661</strong></div></div><div class="sample"><b>Tamil · Currency</b><p>இந்தியா : ரூபாய் :: அமெரிக்கா : ?</p><div class="neighbor"><span>Top result: டாலர்கள்</span><strong>0.6318</strong></div></div><div class="sample"><b>Kannada · Currency</b><p>ಭಾರತ : ರೂಪಾಯಿ :: ಅಮೆರಿಕ : ?</p><div class="neighbor"><span>Top result: ಡಾಲರ್</span><strong>0.5890</strong></div></div></div>
-</section>
+</div><div class="subsection" id="multilingual-samples">
+<h3>Quick check: what did the vectors learn?</h3>
+<p>These small samples provide a quick check of the Tamil and Kannada embeddings: nearest words and analogy completions, with the five highest-ranked results and their cosine similarity scores. Unlike the English model, these language models were not subjected to the same extensive analysis.</p>
+<div class="ml-controls">
+<div class="ml-tabs"><button type="button" class="active" data-kind="similar">Similar words</button><button type="button" data-kind="analogy">Analogy completion</button></div>
+<div class="ml-tabs ml-languages"><button type="button" class="active" data-language="ta">Tamil · தமிழ்</button><button type="button" data-language="kn">Kannada · ಕನ್ನಡ</button></div>
+<div class="ml-queries" id="ml-queries"></div>
+</div>
+<div class="ml-result">
+<div class="ml-result-head"><div><span id="ml-kind-label">NEAREST WORDS</span><h4 id="ml-query-label">அரசன்</h4></div><span id="ml-language-label">TAMIL WORD2VEC</span></div>
+<div class="ml-rankings" id="ml-rankings"></div>
+</div>
+<p class="caption">Scores are cosine similarity values from the trained language-specific Word2Vec model. These are illustrative samples, not a comprehensive evaluation.</p>
+<style>
+.ml-controls{margin-top:24px}.ml-tabs,.ml-queries{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.ml-tabs button,.ml-queries button{border:1px solid var(--line);border-radius:999px;padding:10px 16px;background:#fff;color:var(--ink);font:inherit;font-size:13px;font-weight:750;cursor:pointer}.ml-tabs button.active,.ml-queries button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ml-result{margin-top:22px;padding:25px;border:1px solid var(--line);border-radius:22px;background:#fff}.ml-result-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.ml-result-head span{font-size:10px;letter-spacing:.12em;font-weight:900;color:#747b86}.ml-result-head h4{font-size:30px;margin:4px 0 0}.ml-rankings{display:grid;gap:12px}.ml-rank{display:grid;grid-template-columns:30px minmax(0,1fr) 55px;gap:12px;align-items:center}.ml-rank-num{font-size:11px;color:#858b94;font-weight:900}.ml-rank-word{font-size:15px;font-weight:750;overflow-wrap:anywhere}.ml-rank-score{text-align:right;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}.ml-rank-track{grid-column:2/4;height:7px;background:#eceef1;border-radius:8px;overflow:hidden;margin-top:-7px}.ml-rank-track i{display:block;height:100%;background:var(--blue);border-radius:8px}
+@media(max-width:600px){.ml-result{padding:17px}.ml-result-head h4{font-size:24px}}
+</style>
+<script>
+(function(){
+const data={
+ta:{similar:{
+"அரசன்":["மன்னன்|0.8430","இவன்|0.8267","இவனே|0.8153","அழைக்கப்பட்டான்|0.8086","இவனும்|0.8054"],
+"இசை":["இசையை|0.7919","இசையையும்|0.7727","ஜாஸ்|0.7260","மெல்லிசை|0.7235","இசையும்|0.7104"],
+"தண்ணீர்":["தண்ணீரைக்|0.7752","தண்ணீரைத்|0.7525","நீர்|0.7477","தண்ணீரைப்|0.7383","நீரை|0.7268"],
+"சென்னை":["சென்னையின்|0.6986","எழும்பூர்|0.6746","மெட்ராஸ்|0.6672","மதராசு|0.6569","சென்னைக்|0.6468"]},
+analogy:{
+"ஆண் : அரசன் :: பெண் : ?":["மன்னன்|0.6607","என்பவன்|0.6581","இவனே|0.6513","இவன்|0.6499","மன்னனை|0.6485"],
+"பிரான்ஸ் : பாரிஸ் :: இந்தியா : ?":["இன்டர்நேஷனல்|0.5249","மிஸ்|0.5005","பெமினா|0.4989","ஹிந்துஸ்தான்|0.4897","ஜெய்ப்பூரில்|0.4882"],
+"இந்தியா : ரூபாய் :: அமெரிக்கா : ?":["டாலர்கள்|0.6318","டாலர்|0.6050","ரூ|0.6031","மதிப்பிலான|0.5854","ரூபாய்கள்|0.5671"]}},
+kn:{similar:{
+"ರಾಜ":["ರಾಜಕುಮಾರ|0.6885","ರಾಜನಾದ|0.6807","ದೊರೆ|0.6617","ರಾಜನಾಗಿ|0.6556","ರಾಜನ|0.6461"],
+"ಸಂಗೀತ":["ಸಂಗೀತವನ್ನು|0.7010","ಸಂಗೀತದ|0.6859","ಗಾಯನ|0.6596","ಸಂಗೀತಕ್ಕೆ|0.6080","ಸಂಗೀತವನ್ನೂ|0.6014"],
+"ನೀರು":["ನೀರನ್ನು|0.7612","ನೀರಿನ|0.6925","ಕುಡಿಯುವ|0.6516","ನೀರಿಗೆ|0.6476","ನೀರಿನಿಂದ|0.6110"],
+"ಬೆಂಗಳೂರು":["ಬೆಂಗಳೂರಿನ|0.6257","ಹುಬ್ಬಳ್ಳಿ|0.5979","ಮುಂಬೈ|0.5963","ಪುಣೆ|0.5835","ದಾವಣಗೆರೆ|0.5767"]},
+analogy:{
+"ಪುರುಷ : ರಾಜ :: ಮಹಿಳೆ : ?":["ರಾಜಕುಮಾರ|0.4957","ರಾಜಕುಮಾರಿ|0.4826","ರಾಜನು|0.4727","ದೊರೆ|0.4722","ರಾಜನಾದ|0.4548"],
+"ಫ್ರಾನ್ಸ್ : ಪ್ಯಾರಿಸ್ :: ಭಾರತ : ?":["ದೆಹಲಿಯಲ್ಲಿ|0.4661","ನವದೆಹಲि|0.4611","ನವದೆಹಲಿಯಲ್ಲಿ|0.4504","ಅಖಿಲ|0.4494","ಕೋಲ್ಕತ್ತಾ|0.4390"],
+"ಭಾರತ : ರೂಪಾಯಿ :: ಅಮೆರಿಕ : ?":["ಡಾಲರ್|0.5890","ರೂಪಾಯಿಗಳು|0.5193","ಡಾಲರುಗಳ|0.5133","ರೂಪಾಯಿಗಳ|0.4893","ಪೌಂಡುಗಳ|0.4879"]}}
+};
+let language="ta",kind="similar",query="அரசன்";
+const root=document.currentScript.parentElement,queries=root.querySelector("#ml-queries"),rankings=root.querySelector("#ml-rankings");
+function render(){
+const entries=data[language][kind],keys=Object.keys(entries);if(!entries[query])query=keys[0];
+root.querySelector("#ml-kind-label").textContent=kind==="similar"?"NEAREST WORDS":"ANALOGY COMPLETION";
+root.querySelector("#ml-query-label").textContent=query;
+root.querySelector("#ml-language-label").textContent=language==="ta"?"TAMIL WORD2VEC":"KANNADA WORD2VEC";
+queries.innerHTML=keys.map(k=>'<button type="button" class="'+(k===query?'active':'')+'" data-query="'+k+'">'+k+'</button>').join("");
+rankings.innerHTML=entries[query].map((item,i)=>{const [word,value]=item.split("|");const score=Number(value);return '<div class="ml-rank"><span class="ml-rank-num">#'+(i+1)+'</span><span class="ml-rank-word">'+word+'</span><span class="ml-rank-score">'+score.toFixed(4)+'</span><div class="ml-rank-track"><i style="width:'+score*100+'%"></i></div></div>'}).join("");
+queries.querySelectorAll("button").forEach(btn=>btn.addEventListener("click",()=>{query=btn.dataset.query;render()}));
+}
+root.querySelectorAll("[data-kind]").forEach(btn=>btn.addEventListener("click",()=>{kind=btn.dataset.kind;query=Object.keys(data[language][kind])[0];root.querySelectorAll("[data-kind]").forEach(x=>x.classList.toggle("active",x===btn));render()}));
+root.querySelectorAll("[data-language]").forEach(btn=>btn.addEventListener("click",()=>{language=btn.dataset.language;query=Object.keys(data[language][kind])[0];root.querySelectorAll("[data-language]").forEach(x=>x.classList.toggle("active",x===btn));render()}));
+render();
+})();
+</script>
+</div></section>
 <section class="section" id="alignment">
 <div class="section-label">Part B / Multilingual Word2Vec / Translation</div><h2>Mapping between embedding spaces.</h2>
 <p class="lead">Orthogonal transformations were learned between Tamil–English and Kannada–English embedding spaces. English was used as the intermediate space for Tamil–Kannada and Kannada–Tamil retrieval.</p>
