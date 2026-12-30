@@ -85,6 +85,22 @@
 <div class="subsection"><h3>Translation examples</h3><div class="samples"><div class="sample"><b>EN → TA · king</b><p>அரசன் (CSLS: 0.0580)<br>அரசாண்டான் (0.0468)<br>மன்னனின் (0.0449)</p></div><div class="sample"><b>TA → EN · அரசன்</b><p>king (CSLS: 0.0580)<br>kingly (-0.0643)<br>vanquished (-0.0896)</p></div><div class="sample"><b>EN → KN · king</b><p>ರಾಜಕುಮಾರ (CSLS: 0.0742)<br>ಪಟ್ಟಾಭಿಷೇಕದ (0.0160)<br>ರಾಜಮನೆತನಕ್ಕೆ (0.0039)</p></div><div class="sample"><b>KN → EN · ರಾಜ</b><p>king (CSLS: -0.0396)<br>prince (-0.0576)<br>crown (-0.0732)</p></div><div class="sample"><b>TA → KN · தண்ணீர்</b><p>ಕುಡಿಯುವ (CSLS: 0.0030)<br>ಕುಡಿಯಲು (-0.0073)<br>ನೀರು (-0.0135)</p></div><div class="sample"><b>KN → TA · ನೀರು</b><p>நீர் (CSLS: 0.0119)<br>தண்ணீர் (-0.0135)<br>நீரை (-0.0447)</p></div></div></div>
 <div class="subsection"><h3>Held-out translation evaluation</h3><div class="table-wrap"><table><thead><tr><th>Direction</th><th>Test pairs</th><th>P@1</th><th>P@5</th><th>P@10</th></tr></thead><tbody><tr><td>Tamil → English</td><td>1,000</td><td>5.80%</td><td>11.90%</td><td>16.60%</td></tr><tr><td>English → Tamil</td><td>1,000</td><td>5.90%</td><td>11.00%</td><td>13.50%</td></tr><tr><td>Kannada → English</td><td>593</td><td>7.42%</td><td>19.73%</td><td>25.97%</td></tr><tr><td>English → Kannada</td><td>702</td><td>7.12%</td><td>16.24%</td><td>21.51%</td></tr></tbody></table></div><p class="caption">CSLS retrieval. Reported scores are experimental results from the documented test sets.</p></div>
 </section>
+<section class="section" id="scope">
+<div class="section-label">Project scope</div><h2>What I built. What I left out.</h2>
+<p class="lead">The project focused on learning and analysing word-level representations, then extending them across languages. A few related directions were considered but intentionally kept outside the project scope.</p>
+<div class="subsection"><h3>Completed work</h3>
+<div class="grid2">
+<div class="card blue"><div class="tag">Part A · English Word2Vec</div><h3>Train, visualise and analyse word vectors</h3><p>Trained Word2Vec on English Wikipedia, then visualised and analysed the learned representations across vocabulary scales.</p><p><b>Research basis:</b> References 01 and 03.</p></div>
+<div class="card dark"><div class="tag">Part B · Multilingual Word2Vec</div><h3>Train three languages and build a word translator</h3><p>Trained English, Tamil and Kannada Word2Vec models independently, then aligned their embedding spaces to support word-level translation between languages.</p><p><b>Research basis:</b> References 02, 04 and 05.</p></div>
+</div></div>
+<div class="subsection"><h3>Not implemented</h3><p>These were possible extensions, but were not part of the completed project.</p>
+<div class="grid2">
+<div class="card"><div class="tag">Out of scope</div><h3>Build models on top of the word vectors</h3><p>Use the learned embeddings as inputs to downstream tasks, such as text classification or sequence models.</p></div>
+<div class="card"><div class="tag">Out of scope</div><h3>Subword-enriched word vectors</h3><p>Explore a FastText-style approach that represents words using character n-grams, helping with rare and unseen words.</p></div>
+<div class="card"><div class="tag">Out of scope</div><h3>Document-level embeddings</h3><p>Extend from individual word representations to paragraph or document representations, for example with Doc2Vec.</p></div>
+</div></div>
+<p class="caption">The completed work is limited to the experiments described in Parts A and B. The three extensions above were considered, but not implemented.</p>
+</section>
 <section class="section" id="references">
 <div class="section-label">Reading that shaped the project</div><h2>Five papers. One project idea.</h2>
 <p class="lead">Before implementing Word2Vec, I read these five papers to understand how word representations are learned, how their quality can be improved, and how independently trained language spaces can be connected. I wanted to bring ideas from this work together in one practical project: train my own word embeddings, study the semantic structure they learn, and explore multilingual alignment and translation.</p>
