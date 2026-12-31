@@ -34,7 +34,7 @@
 <a href="https://arxiv.org/pdf/1802.06893" target="_blank" rel="noopener"><b>04 · Learning Word Vectors for 157 Languages</b><span>Edouard Grave, Piotr Bojanowski, Prakhar Gupta, Armand Joulin and Tomas Mikolov · 2018</span><small>Large-scale multilingual word vectors, including the use of Wikipedia and Common Crawl data.</small></a>
 <a href="https://arxiv.org/pdf/1910.06241" target="_blank" rel="noopener"><b>05 · Updating Pre-trained Word Vectors and Text Classifiers using Monolingual Alignment</b><span>Piotr Bojanowski, Onur Celebi, Tomas Mikolov, Edouard Grave and Armand Joulin · 2019</span><small>Adapting word-vector models to new text distributions by aligning monolingual embedding spaces.</small></a>
 </div>
-<p class="caption">These papers provided the research direction. The implementation, experiments and results presented above are my own project work.</p>
+<p class="caption">These papers provided the research direction. The implementation, experiments and results in this project are my own work.</p>
 </section>
 <section class="section" id="scope">
 <div class="section-label">Project scope</div><h2>What I intend to do.</h2>
@@ -119,7 +119,7 @@ draw();
 <div class="figure"><img src="https://raw.githubusercontent.com/prashanthprabhu24/PaperClip/main/Text%20Models/Word2Vec/images/img_3.png" alt="Overall word analogy benchmark comparison"><div class="caption">Overall analogy benchmark comparison</div></div>
 <div class="figure"><img src="https://raw.githubusercontent.com/prashanthprabhu24/PaperClip/main/Text%20Models/Word2Vec/images/img_4.png" alt="Top-1 analogy accuracy by category"><div class="caption">Top-1 analogy accuracy by category</div></div>
 <div class="figure"><img src="https://raw.githubusercontent.com/prashanthprabhu24/PaperClip/main/Text%20Models/Word2Vec/images/img_5.png" alt="Top-5 analogy accuracy by category"><div class="caption">Top-5 analogy accuracy by category</div></div>
-<div class="subsection" id="embedding-comparison"><h3>Explore the two embedding spaces</h3><p>Enter a word or choose an example to compare the five nearest neighbours returned by both models. Switch to analogy completion to compare their answers to word relationships.</p>
+<div class="subsection" id="embedding-comparison"><h3>Explore the two embedding spaces</h3><p>Choose an example to compare the five nearest neighbours returned by both models. Switch to analogy completion to compare their answers to word relationships.</p>
 <div class="ec-modes"><button class="active" data-mode="words">Similar words</button><button data-mode="analogy">Analogy completion</button></div>
 <p class="ec-hint" id="ec-hint">Select an example to view the recorded comparison.</p><div class="ec-examples" id="ec-examples"></div><div class="ec-results" id="ec-results" aria-live="polite"></div><p class="caption">Cosine similarity scores are shown beside each result. Blue represents my Wikipedia-trained model; orange represents Google News.</p>
 <style>
@@ -150,7 +150,7 @@ const A={
 "possible : impossible :: legal : ?":["legally .550,litigation .505,legality .504,unenforceable .491,law .483|virtually_impossible .443,legally .425,Legal .411,incomprehensible .405,unmanageable .376"],
 "science : scientist :: piano : ?":["cello .664,violin .661,pianist .643,cellist .629,violinist .628|pianist .676,violinist .646,cellist .631,cello .607,trumpeter .606"],
 "quick : quickly :: calm : ?":["calmed .516,soon .509,stilled .498,agitated .496,swiftly .486|calmed .545,Calm .495,calmer .474,swiftly .447,calming .432"],
-"japan : yen :: india : ?":["rupees .579,lakhs .546,paise .538,mohurs .535,crores .531|rupee .748,rupees .696,Rs .647,Rs1 .614,Rs.### .608"],
+"Japan : yen :: India : ?":["rupees .579,lakhs .546,paise .538,mohurs .535,crores .531|rupee .748,rupees .696,Rs .647,Rs1 .614,Rs.### .608"],
 "doctor : hospital :: judge : ?":["court .593,appellate .534,judgeship .516,appeals .507,remanded .505|appeals_court .535,court .530,appellate_court .516,courtroom .513,Judge .486"],
 "eye : see :: ear : ?":["so .467,hear .465,relate .435,rephrase .430,unstopped .421|hear .589,listen .459,find .446,tell .444,grab_ahold .437"],
 "hot : cold :: optimistic : ?":["pessimistic .660,optimism .565,inevitability .550,fatalistic .544,worrisome .541|cautiously_optimistic .605,pessimistic .567,hopeful .551,guardedly_optimistic .523,confident .507"]
@@ -275,7 +275,7 @@ kn:{similar:{
 "ಬೆಂಗಳೂರು":["ಬೆಂಗಳೂರಿನ|0.6257","ಹುಬ್ಬಳ್ಳಿ|0.5979","ಮುಂಬೈ|0.5963","ಪುಣೆ|0.5835","ದಾವಣಗೆರೆ|0.5767"]},
 analogy:{
 "ಪುರುಷ : ರಾಜ :: ಮಹಿಳೆ : ?":["ರಾಜಕುಮಾರ|0.4957","ರಾಜಕುಮಾರಿ|0.4826","ರಾಜನು|0.4727","ದೊರೆ|0.4722","ರಾಜನಾದ|0.4548"],
-"ಫ್ರಾನ್ಸ್ : ಪ್ಯಾರಿಸ್ :: ಭಾರತ : ?":["ದೆಹಲಿಯಲ್ಲಿ|0.4661","ನವದೆಹಲि|0.4611","ನವದೆಹಲಿಯಲ್ಲಿ|0.4504","ಅಖಿಲ|0.4494","ಕೋಲ್ಕತ್ತಾ|0.4390"],
+"ಫ್ರಾನ್ಸ್ : ಪ್ಯಾರಿಸ್ :: ಭಾರತ : ?":["ದೆಹಲಿಯಲ್ಲಿ|0.4661","ನವದೆಹಲಿ|0.4611","ನವದೆಹಲಿಯಲ್ಲಿ|0.4504","ಅಖಿಲ|0.4494","ಕೋಲ್ಕತ್ತಾ|0.4390"],
 "ಭಾರತ : ರೂಪಾಯಿ :: ಅಮೆರಿಕ : ?":["ಡಾಲರ್|0.5890","ರೂಪಾಯಿಗಳು|0.5193","ಡಾಲರುಗಳ|0.5133","ರೂಪಾಯಿಗಳ|0.4893","ಪೌಂಡುಗಳ|0.4879"]}}
 };
 let language="ta",kind="similar",query="அரசன்";
@@ -331,7 +331,7 @@ render();
 <div class="sample"><b>TA → KN · தண்ணீர்</b><div class="neighbor-list"><div class="neighbor"><span>ಕುಡಿಯುವ</span><strong>0.0030</strong></div><div class="neighbor"><span>ಕುಡಿಯಲು</span><strong>−0.0073</strong></div><div class="neighbor"><span>ನೀರು</span><strong>−0.0135</strong></div></div></div>
 <div class="sample"><b>KN → TA · ನೀರು</b><div class="neighbor-list"><div class="neighbor"><span>நீர்</span><strong>0.0119</strong></div><div class="neighbor"><span>தண்ணீர்</span><strong>−0.0135</strong></div><div class="neighbor"><span>நீரை</span><strong>−0.0447</strong></div></div></div>
 </div></div>
-<div class="subsection"><h3>Held-out translation evaluation</h3><p>Precision at k measures how often the correct translation appears within the first k retrieved results.</p><div class="table-wrap"><table><thead><tr><th>Direction</th><th>Test pairs</th><th>P@1</th><th>P@5</th><th>P@10</th></tr></thead><tbody><tr><td>Tamil → English</td><td>1,000</td><td>5.80%</td><td>11.90%</td><td>16.60%</td></tr><tr><td>English → Tamil</td><td>1,000</td><td>5.90%</td><td>11.00%</td><td>13.50%</td></tr><tr><td>Kannada → English</td><td>593</td><td>7.42%</td><td>19.73%</td><td>25.97%</td></tr><tr><td>English → Kannada</td><td>702</td><td>7.12%</td><td>16.24%</td><td>21.51%</td></tr></tbody></table></div><p class="caption">CSLS retrieval on held-out test pairs. These are experimental results from the documented test sets.</p></div>
+<div class="subsection"><h3>Held-out translation evaluation</h3><p>Precision at k measures how often the correct translation appears within the first k retrieved results.</p><div class="table-wrap"><table><thead><tr><th>Direction</th><th>Test pairs</th><th>P@1</th><th>P@5</th><th>P@10</th></tr></thead><tbody><tr><td>Tamil → English</td><td>1,000</td><td>5.80%</td><td>11.90%</td><td>16.60%</td></tr><tr><td>English → Tamil</td><td>1,000</td><td>5.90%</td><td>11.00%</td><td>13.50%</td></tr><tr><td>Kannada → English</td><td>593</td><td>7.42%</td><td>19.73%</td><td>25.97%</td></tr><tr><td>English → Kannada</td><td>702</td><td>7.12%</td><td>16.24%</td><td>21.51%</td></tr></tbody></table></div><p class="caption">CSLS retrieval on held-out test pairs. These are experimental results from the documented test sets.</p><p class="lead">The relatively low P@1 scores are not necessarily evidence that the alignment failed. Tamil and Kannada are morphologically rich, and agglutination produces many inflected forms that may be rare or absent from the seed dictionaries; the nearest-neighbour examples also show related forms competing with the expected translation. Differences in corpus size, vocabulary coverage and dictionary quality can further affect retrieval, so the larger Tamil–English dictionary does not automatically imply higher accuracy than Kannada–English. These are plausible contributing factors rather than causes isolated by this experiment.</p></div>
 </section>
 
 
